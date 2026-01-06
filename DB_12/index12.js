@@ -38,7 +38,17 @@ app.post('/create', async (req, res)=>{
 
 })
 
+app.get('/edit/:userid', async (req, res)=>{
+    let userData = await user.findOne({_id: req.params.userid})
+    res.render("edit", {user: userData})
+});
+
+app.post('/update/:userid', async (req, res)=>{
+    let {name, email, age, phone} = req.body
+    let userData = await user.findOneAndUpdate({_id: req.params.userid}, {name, email, age, phone}, {new: true})
+    res.redirect('/read')
+});
 
 app.listen(3000, ()=>{
 console.log('Server Started');
-});
+})
